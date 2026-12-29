@@ -1,0 +1,63 @@
+# dutch-writing
+
+An agent skill that makes AI write short, direct and natural Dutch. Use it to translate pages into Dutch, write new Dutch text, or humanize Dutch that sounds like AI.
+
+[Lees dit in het Nederlands](README.nl.md)
+
+## Why this exists
+
+AI writes Dutch that is grammatically correct and still does not sound Dutch. The sentence structure is English, there is an afterthought stuck to the end of each sentence, and the text explains what the reader can already see.
+
+We made this skill after a colleague could not understand the Dutch texts in an app. It starts from respect for the reader: be brief and get to the point. Dutch readers see that as polite.
+
+| | Dutch | In English |
+|---|---|---|
+| Not this | Vul in wie vrijwilligers kunnen bellen als er haast bij is. Vul je niets in, dan zien ze jouw nummer. | Enter who volunteers can call when it is urgent. If you leave this empty, they will see your number. |
+| But this | Telefoonnummer bij spoed | Emergency phone number |
+
+## Install
+
+```sh
+npx skills add xblaauw/dutch-writing
+```
+
+Or copy the folder `skills/dutch-writing` to where your agent looks for skills. For Claude Code that is `.claude/skills/`.
+
+Then ask, in any language:
+
+> Use dutch-writing to make a Dutch version of this page.
+
+## How it works
+
+1. The agent asks of every fact: does something go wrong if this is not there? If not, it is cut.
+2. It writes the text from the list that is left, without looking back at the English sentences. The writing rules are in Dutch and open with "What would a Dutch person say in Dutch?"
+3. It checks that the meaning is still right.
+4. You get the text and a list of what was cut, in your own language.
+
+The Dutch version is often much shorter than the original. That is on purpose.
+
+## Why not an existing skill
+
+We looked for one first, in December 2026:
+
+- [dutch-native](https://github.com/brunocous/dutch-native) came closest. It targets Dutch that reads like a translation. It defaults to Belgian Dutch and recommends more particles such as "even" and "wel". We wanted Dutch from the Netherlands in as few words as possible.
+- [ontslop](https://github.com/bkogel/ontslop) removes AI clichés from text and web design. It is good on compound words and word order.
+- [dutch-humanizer](https://github.com/fridzema/claude-skills) rewrites a text and keeps all of its content by default. We wanted to cut.
+- [ontslopper](https://github.com/masharawi/ontslopper) removes AI clichés from emails, posts and letters.
+- [dutch-style-guide](https://github.com/lboshuizen/dutch-style-guide) gives general writing rules, mostly against English jargon and long sentences.
+
+These skills mainly improve sentences. dutch-writing first decides what needs to be said.
+
+## What not to expect
+
+- **Proof that it is always better.** We tested it on a small number of texts, with one reader.
+- **A replacement for a Dutch reader.** AI cannot judge whether people will understand a text. If you do not speak Dutch, have somebody who does read anything important.
+- **Belgian Dutch.** The skill is made for Dutch as used in the Netherlands.
+
+## Contributing
+
+Did it write something no Dutch person would say? Open an [issue](https://github.com/xblaauw/dutch-writing/issues) with the sentence and a better version.
+
+## License
+
+[MIT](LICENSE)

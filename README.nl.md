@@ -1,0 +1,61 @@
+# dutch-writing
+
+Een skill waarmee AI kort, direct en natuurlijk Nederlands schrijft.
+
+[Read this in English](README.md)
+
+| Zo niet | Zo wel |
+|---|---|
+| Vul in wie vrijwilligers kunnen bellen als er haast bij is. Vul je niets in, dan zien ze jouw nummer. | Telefoonnummer bij spoed |
+| Is er niets veranderd, dan staat dat hier, met de datum van de laatste wijziging. | Er is niets veranderd sinds 12 december. |
+
+## Waarom deze skill bestaat
+
+AI schrijft Nederlands dat grammaticaal klopt en toch niet klinkt als een Nederlander. De zinsbouw is Engels, achter een zin hangt nog een kanttekening en de tekst legt uit wat je al ziet.
+
+We maakten dutch-writing nadat een collega de teksten in een app niet begreep. Het uitgangspunt is respect voor de lezer: schrijf kort en kom ter zake.
+
+## Installeren
+
+```sh
+npx skills add xblaauw/dutch-writing
+```
+
+Of kopieer de map `skills/dutch-writing` naar de map waar je AI-programma skills zoekt. Voor Claude Code is dat `.claude/skills/`.
+
+Vraag daarna bijvoorbeeld:
+
+> Gebruik dutch-writing en maak een Nederlandse versie van deze pagina.
+
+## Hoe het werkt
+
+1. De AI vraagt zich bij elk onderdeel af wat er misgaat als het er niet staat. Gaat er niets mis, dan wordt het geschrapt.
+2. Hij schrijft de tekst vanuit de lijst die overblijft en kijkt niet terug naar de Engelse zinnen. De schrijfregels beginnen met de vraag "Wat zou een Nederlander zeggen in het Nederlands?"
+3. Hij controleert of de betekenis nog klopt.
+4. Je krijgt de tekst met een lijst van wat er geschrapt is.
+
+## Waarom niet een bestaande skill
+
+In december 2026 hebben we eerst gezocht naar een skill die dit al deed. Deze vonden we:
+
+- [dutch-native](https://github.com/brunocous/dutch-native) pakt Nederlands aan dat vertaald klinkt en kwam het dichtst in de buurt. De skill kiest standaard voor Belgisch-Nederlands en raadt aan om vaker woordjes als "even" en "wel" te gebruiken. Wij zochten Nederlands uit Nederland met zo min mogelijk woorden.
+- [ontslop](https://github.com/bkogel/ontslop) haalt AI-clichés uit teksten en webdesign. De uitleg over samenstellingen en woordvolgorde is goed.
+- [dutch-humanizer](https://github.com/fridzema/claude-skills) herschrijft een tekst en behoudt standaard de hele inhoud. Wij willen juist schrappen.
+- [ontslopper](https://github.com/masharawi/ontslopper) haalt AI-clichés uit mails, posts en brieven.
+- [dutch-style-guide](https://github.com/lboshuizen/dutch-style-guide) geeft algemene schrijfregels, vooral tegen Engels jargon en lange zinnen.
+
+Deze skills verbeteren vooral zinnen. dutch-writing beslist eerst wat er moet staan.
+
+## Wat je niet moet verwachten
+
+- **Bewijs dat het altijd beter is.** We hebben dutch-writing alleen getest op een klein aantal teksten met één lezer.
+- **Een oordeel over begrijpelijkheid.** AI kan niet beoordelen of een mens de tekst begrijpt. Laat een belangrijke tekst dus door iemand lezen.
+- **Belgisch-Nederlands.** De skill is gemaakt voor Nederlands uit Nederland.
+
+## Bijdragen
+
+Kwam er een zin uit die geen Nederlander zou zeggen? Meld hem met een betere versie in een [issue](https://github.com/xblaauw/dutch-writing/issues).
+
+## Licentie
+
+[MIT](LICENSE)
