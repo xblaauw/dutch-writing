@@ -46,6 +46,22 @@ In december 2026 hebben we eerst gezocht naar een skill die dit al deed. Deze vo
 
 Deze skills verbeteren vooral zinnen. dutch-writing beslist eerst wat er moet staan.
 
+## Test
+
+We lieten Claude Opus 5.6 van tien Engelse teksten op drie manieren een Nederlandse versie maken, elk één keer:
+
+| | Woorden | Feiten behouden |
+|---|--:|--:|
+| "Vertaal de tekst naar het Nederlands" | 384 | 26 van 26 |
+| Een prompt die om kort, duidelijk en natuurlijk Nederlands vraagt | 332 | 26 van 26 |
+| dutch-writing | 241 | 25 van 26 |
+
+Het ontbrekende feit is dat je een collega via het e-mailadres uitnodigt. Een script telt woorden en zoekt feiten, maar weet niet welke tekst beter leest. Daarvoor is er een [blind formulier](tests/results/2026-12-29/blind.md) voor een Nederlandse lezer. Bekijk [alle teksten](tests/results/2026-12-29/results.md) of draai de test zelf met Claude Code en Node.js 18 of nieuwer:
+
+```sh
+node tests/run.mjs
+```
+
 ## Wat je niet moet verwachten
 
 - **Bewijs dat het altijd beter is.** We hebben dutch-writing alleen getest op een klein aantal teksten met één lezer.

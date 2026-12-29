@@ -48,6 +48,22 @@ We looked for one first, in December 2026:
 
 These skills mainly improve sentences. dutch-writing first decides what needs to be said.
 
+## Test
+
+We made Dutch versions of ten English texts in three ways, once each, with Claude Opus 5.6:
+
+| | Words | Facts kept |
+|---|--:|--:|
+| "Translate the text into Dutch" | 384 | 26 of 26 |
+| A prompt that asks for short, clear and natural Dutch | 332 | 26 of 26 |
+| dutch-writing | 241 | 25 of 26 |
+
+The missing fact is that you invite a colleague by email address. A script counts words and looks for facts. It cannot tell which text reads better, so there is also a [blind form](tests/results/2026-12-29/blind.md) for a Dutch reader. See [all texts](tests/results/2026-12-29/results.md), or run it yourself with Claude Code and Node.js 18 or later:
+
+```sh
+node tests/run.mjs
+```
+
 ## What not to expect
 
 - **Proof that it is always better.** We tested it on a small number of texts, with one reader.
