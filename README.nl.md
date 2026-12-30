@@ -68,7 +68,20 @@ node tests/run.mjs
 
 [Kies de beste tekst](https://xblaauw.github.io/dutch-writing/): je ziet twee teksten en kiest de tekst die een Nederlander zou schrijven. De ene is gemaakt met de skill, de andere met een korte prompt die om natuurlijk Nederlands vraagt. Eén keuze helpt al en er zijn er ongeveer 300. We bewaren je keuzes zonder je naam.
 
-Er zijn tien soorten teksten, van reclame en foutmeldingen tot nieuws, technische documentatie en stroef Nederlands dat herschreven moet worden. De cijfers bovenaan deze pagina komen uit deze test. De uitslag verschijnt na 100 keuzes.
+Er zijn tien soorten teksten. Hieronder staat hoe vaak spelers dutch-writing kiezen boven een gewone prompt, zonder te weten welke tekst van wie is. De cijfers zijn live en een uitslag verschijnt na 30 keuzes. Het totaal bovenaan deze pagina verschijnt na 100 keuzes.
+
+| Soort tekst | Gekozen |
+|---|---|
+| Websites en reclame | ![Uitslag: Websites en reclame](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult%3Fcategory%3D1%26lang%3Dnl) |
+| Meldingen en schermen | ![Uitslag: Meldingen en schermen](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult%3Fcategory%3D2%26lang%3Dnl) |
+| Mail van bedrijven | ![Uitslag: Mail van bedrijven](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult%3Fcategory%3D3%26lang%3Dnl) |
+| Overheid, zorg en onderwijs | ![Uitslag: Overheid, zorg en onderwijs](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult%3Fcategory%3D4%26lang%3Dnl) |
+| Voorwaarden en regels | ![Uitslag: Voorwaarden en regels](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult%3Fcategory%3D5%26lang%3Dnl) |
+| Techniek | ![Uitslag: Techniek](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult%3Fcategory%3D6%26lang%3Dnl) |
+| Collega's onder elkaar | ![Uitslag: Collega's onder elkaar](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult%3Fcategory%3D7%26lang%3Dnl) |
+| Nieuws en artikelen | ![Uitslag: Nieuws en artikelen](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult%3Fcategory%3D8%26lang%3Dnl) |
+| Rapporten en beleid | ![Uitslag: Rapporten en beleid](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult%3Fcategory%3D9%26lang%3Dnl) |
+| Stroef Nederlands | ![Uitslag: Stroef Nederlands](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult%3Fcategory%3D10%26lang%3Dnl) |
 
 Claude Haiku 5.5 schreef deze teksten. In [tests/make-texts.mjs](tests/make-texts.mjs) staat hoe, en [worker/](worker) ontvangt de keuzes.
 

@@ -70,7 +70,20 @@ node tests/run.mjs
 
 [Choose the best text](https://xblaauw.github.io/dutch-writing/): you see two Dutch texts and choose the one a Dutch person would write. One is made with the skill, the other with a short prompt that asks for natural Dutch. One choice already helps, and there are about 300. The page is in Dutch, and keeps your choices without your name.
 
-The texts come in ten kinds, from advertising and error messages to news, technical documentation and stiff Dutch that needs a rewrite. The numbers at the top of this page come from this test. The result appears after 100 choices.
+The texts come in ten kinds. This is how often players choose dutch-writing over a plain prompt, without knowing which text is which. The numbers are live, and a result appears after 30 choices. The total, at the top of this page, appears after 100.
+
+| Kind of text | Chosen |
+|---|---|
+| Websites and advertising | ![Result: Websites and advertising](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult%3Fcategory%3D1) |
+| Messages and screens | ![Result: Messages and screens](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult%3Fcategory%3D2) |
+| Email from companies | ![Result: Email from companies](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult%3Fcategory%3D3) |
+| Government, health care and education | ![Result: Government, health care and education](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult%3Fcategory%3D4) |
+| Terms and rules | ![Result: Terms and rules](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult%3Fcategory%3D5) |
+| Technical texts | ![Result: Technical texts](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult%3Fcategory%3D6) |
+| Between colleagues | ![Result: Between colleagues](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult%3Fcategory%3D7) |
+| News and articles | ![Result: News and articles](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult%3Fcategory%3D8) |
+| Reports and policy | ![Result: Reports and policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult%3Fcategory%3D9) |
+| Stiff Dutch that needs a rewrite | ![Result: Stiff Dutch that needs a rewrite](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult%3Fcategory%3D10) |
 
 Claude Haiku 5.5 wrote these texts. [tests/make-texts.mjs](tests/make-texts.mjs) shows how, and [worker/](worker) is what receives the choices.
 

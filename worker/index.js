@@ -15,21 +15,22 @@ const CHOICE = {
 };
 
 // A percentage of a few choices says nothing, and would steer the people who still have to choose.
-const ENOUGH = 100;
+const ENOUGH = 100, ENOUGH_IN_CATEGORY = 30;
 const WORDS = {
-  en: { picks: 'choices', players: 'players', result: 'result', wait: `after ${ENOUGH} choices`, skill: 'dutch-writing', careful: 'plain prompt', geen: 'neither' },
-  nl: { picks: 'keuzes', players: 'spelers', result: 'uitslag', wait: `na ${ENOUGH} keuzes`, skill: 'dutch-writing', careful: 'gewone prompt', geen: 'geen van beide' },
+  en: { picks: 'choices', players: 'players', result: 'result', wait: (n) => `after ${n} choices`, skill: 'dutch-writing', careful: 'plain prompt', geen: 'neither' },
+  nl: { picks: 'keuzes', players: 'spelers', result: 'uitslag', wait: (n) => `na ${n} keuzes`, skill: 'dutch-writing', careful: 'gewone prompt', geen: 'geen van beide' },
 };
 
-/** Totals of the current test, in the form that shields.io makes a badge of: https://shields.io/badges/endpoint-badge */
+/** Totals of the current test, or of one category in it, in the form that shields.io makes a badge of: https://shields.io/badges/endpoint-badge */
 async function badge(url, env) {
   const name = url.pathname.slice('/badge/'.length), w = WORDS[url.searchParams.get('lang') === 'nl' ? 'nl' : 'en'];
-  if (!['picks', 'players', 'result'].includes(name)) return new Response(null, { status: 404 });
+  const category = url.searchParams.get('category') ?? '', enough = category ? ENOUGH_IN_CATEGORY : ENOUGH;
+  if (!['picks', 'players', 'result'].includes(name) || !/^\d{0,2}$/.test(category)) return new Response(null, { status: 404 });
   const n = await env.DB.prepare(`SELECT COUNT(*) AS picks, COUNT(DISTINCT player) AS players, SUM(pick = 'skill') AS skill, SUM(pick = 'careful') AS careful, SUM(pick = 'geen') AS geen
-    FROM picks WHERE test = ? AND peeked = 0`).bind(env.TEST).first();
+    FROM picks WHERE test = ? AND peeked = 0 AND text LIKE ?`).bind(env.TEST, category ? `${category}-%` : '%').first();
   const message = name !== 'result' ? String(n[name])
-    : n.picks < ENOUGH ? w.wait : ['skill', 'careful', 'geen'].map((k) => `${w[k]} ${Math.round((100 * n[k]) / n.picks)}%`).join(', ');
-  return Response.json({ schemaVersion: 1, label: w[name], message, color: '2f6f73' }, { headers: { 'Cache-Control': 'public, max-age=300' } });
+    : n.picks < enough ? w.wait(enough) : ['skill', 'careful', 'geen'].map((k) => `${w[k]} ${Math.round((100 * n[k]) / n.picks)}%`).join(', ');
+  return Response.json({ schemaVersion: 1, label: category && name === 'result' ? `${n.picks} ${w.picks}` : w[name], message, color: '2f6f73' }, { headers: { 'Cache-Control': 'public, max-age=300' } });
 }
 
 export default {
