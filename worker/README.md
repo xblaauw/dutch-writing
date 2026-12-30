@@ -22,4 +22,4 @@ To see the results:
 npx wrangler d1 execute dutch-writing-picks --remote --command "$(cat results.sql)"
 ```
 
-It keeps the choice, the text somebody wrote, a random number per browser and the time. No name and no IP address.
+It keeps the choice, the text and feedback somebody wrote, a random number per browser and the time. No name and no IP address.

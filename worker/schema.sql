@@ -11,3 +11,13 @@ CREATE TABLE IF NOT EXISTS picks (
   at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (test, text, player)
 );
+
+-- What people write in the box at the bottom, one for each text they had in front of them. text is 'score' on the last page.
+CREATE TABLE IF NOT EXISTS feedback (
+  test TEXT NOT NULL,
+  text TEXT NOT NULL,
+  player TEXT NOT NULL,
+  message TEXT NOT NULL,
+  at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (test, text, player)
+);

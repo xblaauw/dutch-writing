@@ -50,9 +50,13 @@ pre { margin: 0; padding: 14px 16px; background: var(--card); border: 1px solid 
 .answers .pair > div { padding: 14px 16px; background: var(--card); border: 2px solid transparent; font-size: 16px; }
 .answers .pair > .mine { border-color: var(--ink); }
 .answers b.who { display: block; margin-bottom: 4px; font-size: 14px; }
+footer { max-width: 960px; margin: 0 auto; padding: 0 24px 64px; }
+#feedback { padding-top: 24px; border-top: 1px solid var(--faint); }
+#feedback p { font-size: 15px; }
+#saved { color: var(--ink); font-weight: 600; }
 [hidden] { display: none !important; }
 @media (max-width: 640px) {
-  header { padding: 12px 16px; } main { padding: 16px 16px 48px; } h1 { font-size: 27px; }
+  header { padding: 12px 16px; } main { padding: 16px 16px 48px; } footer { padding: 0 16px 48px; } h1 { font-size: 27px; }
   .pair { grid-template-columns: 1fr; gap: 12px; } .pair button { padding: 16px; }
 }
 </style>
@@ -60,6 +64,8 @@ pre { margin: 0; padding: 14px 16px; background: var(--card); border: 1px solid 
 <body>
 <header><span>dutch-writing</span><span id="count" role="status"></span></header>
 <main id="app"><noscript>Zet JavaScript aan om mee te doen.</noscript></main>
+<footer><form id="feedback" hidden><label>Heb je feedback?<textarea maxlength="2000" aria-describedby="auto"></textarea></label>
+<p class="soft"><span id="auto">Wat je typt, wordt vanzelf opgeslagen.</span> <span id="saved" role="status"></span></p></form></footer>
 <script>
 const { test, rounds } = /*DATA*/null;
 // Where choices are sent, the address of worker/. Empty: they stay in the browser, and people can send them in an issue.
@@ -78,27 +84,34 @@ const KEY = `dutch-writing-${test}`;
 let me;
 try { me = JSON.parse(localStorage.getItem(KEY)); } catch { /* not allowed here: then only as long as the page is open */ }
 me ??= { player: newId(), picks: {}, peeked: false, now: null };
+me.notes ??= {};
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch { /* see above */ } };
 const done = () => rounds.filter((r) => me.picks[r.id]);
 
 /** Sends what has not arrived yet, also from an earlier time without internet. */
 let sending = false;
+async function post(path, list, id) {
+  const item = list[id], { sent, ...rest } = item;
+  const r = await fetch(API + path, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ test, text: id, player: me.player, ...rest }) });
+  if (!r.ok) throw new Error(r.status);
+  // Changed while it was on its way? Then it goes again.
+  if (list[id] === item) { item.sent = true; keep(); }
+}
 async function send() {
   if (!API || sending) return;
   sending = true;
+  const waiting = (list) => Object.keys(list).find((k) => !list[k].sent);
   try {
-    for (let id; (id = Object.keys(me.picks).find((k) => !me.picks[k].sent)); ) {
-      const p = me.picks[id], { sent, ...rest } = p;
-      const r = await fetch(API, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ test, text: id, player: me.player, ...rest }) });
-      if (!r.ok) break;
-      // Changed while it was on its way? Then it goes again.
-      if (me.picks[id] === p) { p.sent = true; keep(); }
-    }
-  } catch { /* the next choice tries again */ }
+    for (let id; (id = waiting(me.picks)); ) await post('', me.picks, id);
+    for (let id; (id = waiting(me.notes)); ) await post('/feedback', me.notes, id);
+    if (me.notes[about]?.message && me.notes[about].message === box.value.trim()) $('#saved').textContent = 'Opgeslagen. Bedankt!';
+  } catch { /* the next choice or the next visit tries again */ }
   sending = false;
 }
 
+let storeOwn = null, ownTimer;
 function page(html, title) {
+  clearTimeout(ownTimer); storeOwn = null;
   $('#app').innerHTML = html;
   count();
   document.title = title;
@@ -117,6 +130,7 @@ function round(first) {
   }
   const sides = me.now.left === 'skill' ? ['skill', 'careful'] : ['careful', 'skill'];
   const old = me.picks[r.id];
+  noteFor(r.id);
   page(`<p class="ask">Welke tekst zou een Nederlander schrijven?</p>
 <h1 tabindex="-1">${esc(r.waar)}</h1>
 <div class="pair">${sides.map((s) => `<button data-pick="${s}"><span class="text">${show(r[s])}</span></button>`).join('')}</div>
@@ -137,6 +151,8 @@ function round(first) {
     keep(); count(); send();
   };
   mark(old?.pick);
+  storeOwn = () => { if ($('[data-pick=geen][aria-pressed=true]')) store(); };
+  $('#own textarea').oninput = () => { clearTimeout(ownTimer); ownTimer = setTimeout(storeOwn, 1000); };
   all('[data-pick]').forEach((b) => b.onclick = () => { mark(b.dataset.pick); store(); (b.dataset.pick === 'geen' ? $('textarea') : $('#after .main')).focus(); });
   $('#after').onsubmit = (e) => { e.preventDefault(); store(); me.now = null; round(); };
   $('#stop').onclick = () => { store(); me.now = null; score(); };
@@ -148,6 +164,7 @@ const NAMES = { skill: 'dutch-writing', careful: 'gewone prompt', geen: 'geen va
 function score() {
   // From here on they know what the skill sounds like.
   me.peeked = true; keep();
+  noteFor('score');
   const list = done(), n = (p) => list.filter((r) => me.picks[r.id].pick === p).length;
   const more = rounds.length > list.length;
   const body = [`Test: ${test}`, `Gekozen: ${Object.keys(NAMES).map((p) => `${NAMES[p]} ${n(p)}`).join(', ')}`, '',
@@ -172,6 +189,29 @@ ${API ? '' : `<div class="next"><h2>Stuur je antwoorden op</h2>
     catch { getSelection().selectAllChildren($('#body')); $('#says').textContent = 'Kopieer de geselecteerde tekst.'; }
   };
 }
+
+// The box at the bottom saves by itself: people forget to press a button. Each text has its own feedback.
+const box = $('#feedback textarea');
+let about = null, timer;
+function noteFor(id) {
+  saveNote();
+  about = id;
+  box.value = me.notes[id]?.message ?? '';
+  $('#saved').textContent = '';
+}
+function saveNote() {
+  clearTimeout(timer);
+  const message = box.value.trim();
+  if (!about || message === (me.notes[about]?.message ?? '')) return;
+  me.notes[about] = { message };
+  keep(); send();
+}
+box.oninput = () => { $('#saved').textContent = ''; clearTimeout(timer); timer = setTimeout(saveNote, 1000); };
+// On a phone this is the last moment that a page surely gets.
+const saveAll = () => { storeOwn?.(); saveNote(); };
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveAll(); });
+addEventListener('pagehide', saveAll);
+$('#feedback').hidden = !API;
 send();
 round(true);
 </script>
