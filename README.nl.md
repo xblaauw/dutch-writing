@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" width="160" alt="Een klomp in een tekstballon">
+
 # dutch-writing
 
 Een skill waarmee AI kort, direct en natuurlijk Nederlands schrijft.
