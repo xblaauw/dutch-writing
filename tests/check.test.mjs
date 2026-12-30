@@ -38,6 +38,8 @@ test('the page, the Worker and the results are about the same test', () => {
 });
 
 test('links to files in this repo work', () => {
+  for (const f of ['README.md', 'README.nl.md']) assert.ok(existsSync(new URL(read(f).match(/<img src="([^"]+)"/)[1], root)), f);
+  for (const f of ['logo.svg', 'social.png']) assert.ok(read('docs/index.html').includes(f) && existsSync(new URL(`docs/${f}`, root)), f);
   for (const f of ['README.md', 'README.nl.md', 'CONTRIBUTING.md', 'SECURITY.md', 'worker/README.md'])
     for (const [, to] of read(f).matchAll(/\]\((?!https?:|#|mailto:)([^)#]+)[^)]*\)/g)) assert.ok(existsSync(new URL(to, new URL(f, root))), `${f}: ${to}`);
 });

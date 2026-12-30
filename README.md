@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" width="160" alt="A clog in a speech bubble">
+
 # dutch-writing
 
 An agent skill that makes AI write short, direct and natural Dutch. Use it to translate pages into Dutch, write new Dutch text, or humanize Dutch that sounds like AI.

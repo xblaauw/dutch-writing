@@ -5,11 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wat zou een Nederlander schrijven?</title>
 <meta name="description" content="Kies steeds de tekst die een Nederlander zou schrijven en help de skill dutch-writing beter te worden.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<meta property="og:title" content="Wat zou een Nederlander schrijven?">
+<meta property="og:description" content="Kies steeds de beste tekst en help AI beter Nederlands te schrijven.">
+<meta property="og:image" content="https://xblaauw.github.io/dutch-writing/social.png">
+<meta property="og:url" content="https://xblaauw.github.io/dutch-writing/">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 /* The same floor with tape as the dashboard of unmaze. Yellow is what is next. */
 :root { color-scheme: light dark; --ink: #17191b; --soft: #3d474b; --paper: #cdd4d5; --card: #fff; --line: #5d696e; --faint: #a4b0b3; --mark: #ffd400; --black: #17191b; }
 @media (prefers-color-scheme: dark) { :root { --ink: #f1f4f4; --soft: #b4bfc2; --paper: #23292b; --card: #30383b; --line: #94a1a5; --faint: #4d595d; } }
 * { box-sizing: border-box; }
+.name { display: flex; align-items: center; gap: 10px; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--paper); color: var(--ink); overflow-wrap: break-word; }
 header { display: flex; align-items: center; gap: 20px; padding: 14px 24px; background: var(--black); color: #fff; font-weight: 700; }
@@ -62,7 +69,7 @@ footer { max-width: 960px; margin: 0 auto; padding: 0 24px 64px; }
 </style>
 </head>
 <body>
-<header><span>dutch-writing</span><span id="count" role="status"></span></header>
+<header><span class="name"><img src="logo.svg" alt="" width="44" height="44">dutch-writing</span><span id="count" role="status"></span></header>
 <main id="app"><noscript>Zet JavaScript aan om mee te doen.</noscript></main>
 <footer><form id="feedback" hidden><label>Heb je feedback?<textarea maxlength="2000" aria-describedby="auto"></textarea></label>
 <p class="soft"><span id="auto">Wat je typt, wordt vanzelf opgeslagen.</span> <span id="saved" role="status"></span></p></form></footer>
