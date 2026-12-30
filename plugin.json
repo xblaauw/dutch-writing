@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dutch-writing",
+  "version": "0.1.1",
+  "description": "Write natural Dutch: translate to Dutch, write new Dutch text, or humanize Dutch that sounds like AI. Nederlands schrijven, vertalen en herschrijven.",
+  "author": {
+    "name": "xblaauw",
+    "url": "https://github.com/xblaauw"
+  },
+  "homepage": "https://xblaauw.github.io/dutch-writing/",
+  "repository": "https://github.com/xblaauw/dutch-writing",
+  "license": "MIT",
+  "keywords": [
+    "dutch",
+    "nederlands",
+    "humanizer",
+    "translation",
+    "vertalen",
+    "writing",
+    "copywriting",
+    "localization",
+    "agent-skills"
+  ]
+}

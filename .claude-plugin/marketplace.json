@@ -1,0 +1,13 @@
+{
+  "name": "xblaauw-dutch-writing",
+  "description": "Write natural Dutch: translate to Dutch, write new Dutch text, or humanize Dutch that sounds like AI. Nederlands schrijven, vertalen en herschrijven.",
+  "owner": {
+    "name": "xblaauw"
+  },
+  "plugins": [
+    {
+      "name": "dutch-writing",
+      "source": "./"
+    }
+  ]
+}

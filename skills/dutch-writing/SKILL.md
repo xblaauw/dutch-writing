@@ -1,10 +1,10 @@
 ---
 name: dutch-writing
-description: "Schrijft, vertaalt en herschrijft Nederlandse tekst zodat die kort, direct en natuurlijk is en niet naar AI of vertaald Engels klinkt. Write natural Dutch (Nederlands): use for any Dutch text for a website, app, document or email, for translating English pages into Dutch, and for humanizing Dutch text that sounds like AI."
+description: "Write natural Dutch (Nederlands): translate to Dutch, write new Dutch text, or humanize Dutch that sounds like AI. Use for any Dutch text for a website, app, document or email, for translating English to Dutch, and as a humanizer for Dutch text. Nederlands schrijven, vertalen, herschrijven en verbeteren, zodat de tekst kort, direct en natuurlijk is en niet naar AI of vertaald Engels klinkt."
 license: MIT
 metadata:
   author: xblaauw
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Goed Nederlands
