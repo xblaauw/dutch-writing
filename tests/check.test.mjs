@@ -18,6 +18,13 @@ test('the skill can be installed: name, description and the file it points to', 
   assert.ok(existsSync(new URL('skills/dutch-writing/schrijver.md', root)));
 });
 
+test('the plugin files say the same as the skill', () => {
+  const [version] = read('skills/dutch-writing/SKILL.md').match(/(?<=^  version: ")[^"]+/m);
+  const [open, claude] = ['plugin.json', '.claude-plugin/plugin.json'].map((f) => JSON.parse(read(f)));
+  for (const p of [open, claude]) assert.deepEqual([p.name, p.version, p.description, p.keywords], ['dutch-writing', version, open.description, open.keywords]);
+  assert.deepEqual(JSON.parse(read('.claude-plugin/marketplace.json')).plugins, [{ name: 'dutch-writing', source: './' }]);
+});
+
 test('every text of the test page has both versions, without remarks of the model', () => {
   assert.equal(new Set(game.texts.map((t) => t.id)).size, game.texts.length);
   game.categories.forEach((name, i) => assert.equal(game.texts.filter((t) => t.id.startsWith(`${i + 1}-`)).length, 30, name));
@@ -38,7 +45,7 @@ test('the page, the Worker and the results are about the same test', () => {
 });
 
 test('links to files in this repo work', () => {
-  for (const f of ['README.md', 'README.nl.md']) assert.ok(existsSync(new URL(read(f).match(/<img src="([^"]+)"/)[1], root)), f);
+  for (const f of ['README.md', 'README.nl.md']) assert.ok(existsSync(new URL(read(f).match(/^!\[[^\]]+\]\(([^)]+)\)/)[1], root)), f);
   for (const f of ['logo.svg', 'social.png']) assert.ok(read('docs/index.html').includes(f) && existsSync(new URL(`docs/${f}`, root)), f);
   for (const f of ['README.md', 'README.nl.md', 'CONTRIBUTING.md', 'SECURITY.md', 'worker/README.md'])
     for (const [, to] of read(f).matchAll(/\]\((?!https?:|#|mailto:)([^)#]+)[^)]*\)/g)) assert.ok(existsSync(new URL(to, new URL(f, root))), `${f}: ${to}`);

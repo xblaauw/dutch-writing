@@ -1,8 +1,8 @@
-<img src="docs/logo.svg" width="160" alt="Een klomp in een tekstballon">
+![Een klomp in een tekstballon](docs/logo.svg)
 
 # dutch-writing
 
-Een skill waarmee AI kort, direct en natuurlijk Nederlands schrijft.
+Een skill waarmee AI kort, direct en natuurlijk Nederlands schrijft. Gebruik hem om teksten te schrijven, te vertalen of te herschrijven.
 
 [Read this in English](README.md)
 
@@ -23,6 +23,12 @@ We maakten dutch-writing nadat een collega de teksten in een app niet begreep. H
 
 ```sh
 npx skills add xblaauw/dutch-writing
+```
+
+Of als plugin, in Claude Code:
+
+```
+/plugin install dutch-writing --marketplace xblaauw/dutch-writing
 ```
 
 Of kopieer de map `skills/dutch-writing` naar de map waar je AI-programma skills zoekt. Voor Claude Code is dat `.claude/skills/`.

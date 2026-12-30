@@ -1,8 +1,8 @@
-<img src="docs/logo.svg" width="160" alt="A clog in a speech bubble">
+![A clog in a speech bubble](docs/logo.svg)
 
 # dutch-writing
 
-An agent skill that makes AI write short, direct and natural Dutch. Use it to translate pages into Dutch, write new Dutch text, or humanize Dutch that sounds like AI.
+An agent skill that makes AI write short, direct and natural Dutch. Use it to translate English to Dutch, to write new Dutch text, or as a humanizer for Dutch that sounds like AI.
 
 [Lees dit in het Nederlands](README.nl.md)
 
@@ -23,6 +23,12 @@ We made this skill after a colleague could not understand the Dutch texts in an 
 
 ```sh
 npx skills add xblaauw/dutch-writing
+```
+
+Or as a plugin, in Claude Code:
+
+```
+/plugin install dutch-writing --marketplace xblaauw/dutch-writing
 ```
 
 Or copy the folder `skills/dutch-writing` to where your agent looks for skills. For Claude Code that is `.claude/skills/`.
