@@ -16,7 +16,9 @@ npx wrangler deploy
 
 Put the address of the Worker in `API` in `tests/game.html`, and run `node tests/game.mjs`.
 
-To see the results:
+When you make new texts, give them another `made` in `tests/game-texts.json`, and put it in `TEST` in `wrangler.jsonc` and in `results.sql`. Then old and new choices stay apart.
+
+Everybody can read the totals, at `/badge/picks`, `/badge/players` and `/badge/result`. The rest can only be read with access to the Cloudflare account. To see the results:
 
 ```sh
 npx wrangler d1 execute dutch-writing-picks --remote --command "$(cat results.sql)"

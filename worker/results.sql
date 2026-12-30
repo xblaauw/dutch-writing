@@ -1,4 +1,5 @@
 SELECT test, pick, COUNT(*) AS picks, COUNT(DISTINCT player) AS players FROM picks WHERE peeked = 0 GROUP BY test, pick;
+SELECT CASE CAST(substr(text, 1, instr(text, '-') - 1) AS INTEGER) WHEN 1 THEN 'Websites en reclame' WHEN 2 THEN 'Meldingen en schermen' WHEN 3 THEN 'Mail van bedrijven' WHEN 4 THEN 'Overheid, zorg en onderwijs' WHEN 5 THEN 'Voorwaarden en regels' WHEN 6 THEN 'Techniek' WHEN 7 THEN 'Collega''s onder elkaar' WHEN 8 THEN 'Nieuws en artikelen' WHEN 9 THEN 'Rapporten en beleid' WHEN 10 THEN 'Stroef Nederlands' END AS category, SUM(pick = 'skill') AS skill, SUM(pick = 'careful') AS careful, SUM(pick = 'geen') AS neither FROM picks WHERE peeked = 0 AND test = '2026-12-30b' GROUP BY category ORDER BY category;
 SELECT text, SUM(pick = 'skill') AS skill, SUM(pick = 'careful') AS careful, SUM(pick = 'geen') AS neither FROM picks WHERE peeked = 0 GROUP BY test, text ORDER BY careful + neither - skill DESC LIMIT 20;
 SELECT text, own FROM picks WHERE own <> '' ORDER BY at DESC LIMIT 50;
 SELECT at, text, message FROM feedback ORDER BY at DESC LIMIT 50;

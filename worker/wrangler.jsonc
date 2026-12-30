@@ -2,6 +2,8 @@
   "name": "dutch-writing-picks",
   "main": "index.js",
   "compatibility_date": "2026-12-01",
+  // The test that the badges count: `made` in tests/game-texts.json.
+  "vars": { "TEST": "2026-12-30b" },
   "d1_databases": [{ "binding": "DB", "database_name": "dutch-writing-picks", "database_id": "ee628f5b-3645-43f3-983c-f60e3bd03915" }],
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } }]
 }

@@ -1,7 +1,8 @@
-// Receives one choice or one message at a time from the test page, and keeps it. It only writes: nothing can be read here.
+// Receives one choice or one message at a time from the test page, and keeps it.
+// The only thing that can be read here are the totals, for the badges in the README.
 const SITE = 'https://xblaauw.github.io';
 const WHO = {
-  test: (v) => /^\d{4}-\d\d-\d\d$/.test(v),
+  test: (v) => /^\d{4}-\d\d-\d\d[a-z]?$/.test(v),
   text: (v) => /^\d{1,2}-\d{1,2}$/.test(v),
   player: (v) => /^[0-9a-f-]{36}$/.test(v),
 };
@@ -13,8 +14,31 @@ const CHOICE = {
   left: (v) => ['skill', 'careful'].includes(v),
 };
 
+// A percentage of a few choices says nothing, and would steer the people who still have to choose.
+const ENOUGH = 100;
+const WORDS = {
+  en: { picks: 'choices', players: 'players', result: 'result', wait: `after ${ENOUGH} choices`, skill: 'dutch-writing', careful: 'plain prompt', geen: 'neither' },
+  nl: { picks: 'keuzes', players: 'spelers', result: 'uitslag', wait: `na ${ENOUGH} keuzes`, skill: 'dutch-writing', careful: 'gewone prompt', geen: 'geen van beide' },
+};
+
+/** Totals of the current test, in the form that shields.io makes a badge of: https://shields.io/badges/endpoint-badge */
+async function badge(url, env) {
+  const name = url.pathname.slice('/badge/'.length), w = WORDS[url.searchParams.get('lang') === 'nl' ? 'nl' : 'en'];
+  if (!['picks', 'players', 'result'].includes(name)) return new Response(null, { status: 404 });
+  const n = await env.DB.prepare(`SELECT COUNT(*) AS picks, COUNT(DISTINCT player) AS players, SUM(pick = 'skill') AS skill, SUM(pick = 'careful') AS careful, SUM(pick = 'geen') AS geen
+    FROM picks WHERE test = ? AND peeked = 0`).bind(env.TEST).first();
+  const message = name !== 'result' ? String(n[name])
+    : n.picks < ENOUGH ? w.wait : ['skill', 'careful', 'geen'].map((k) => `${w[k]} ${Math.round((100 * n[k]) / n.picks)}%`).join(', ');
+  return Response.json({ schemaVersion: 1, label: w[name], message, color: '2f6f73' }, { headers: { 'Cache-Control': 'public, max-age=300' } });
+}
+
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url), ip = request.headers.get('CF-Connecting-IP') ?? 'none';
+    if (request.method === 'GET' && url.pathname.startsWith('/badge/')) {
+      const { success } = await env.LIMIT.limit({ key: `badge ${ip}` });
+      return success ? badge(url, env) : new Response(null, { status: 429 });
+    }
     const site = env.SITE ?? SITE;
     const headers = { 'Access-Control-Allow-Origin': site, 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400', Vary: 'Origin' };
     const reply = (status) => new Response(null, { status, headers });
@@ -22,7 +46,7 @@ export default {
     if (request.method === 'OPTIONS') return reply(204);
     if (request.method !== 'POST') return reply(405);
     // The address is only used to count, and is not kept.
-    const { success } = await env.LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') ?? 'none' });
+    const { success } = await env.LIMIT.limit({ key: ip });
     if (!success) return reply(429);
 
     const raw = await request.text();
@@ -31,7 +55,7 @@ export default {
     try { c = JSON.parse(raw); } catch { return reply(400); }
     const has = (fields) => c && typeof c === 'object' && Object.entries(fields).every(([k, ok]) => typeof c[k] === 'string' && ok(c[k]));
 
-    if (new URL(request.url).pathname === '/feedback') {
+    if (url.pathname === '/feedback') {
       if (!has(NOTE)) return reply(400);
       const message = c.message.trim().slice(0, 2000);
       // It comes in while somebody types: the last one counts, and what they take out is gone here too.

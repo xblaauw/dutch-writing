@@ -4,6 +4,8 @@ Een skill waarmee AI kort, direct en natuurlijk Nederlands schrijft.
 
 [Read this in English](README.md)
 
+[![Aantal keuzes in de test](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fpicks%3Flang%3Dnl)](https://xblaauw.github.io/dutch-writing/) [![Aantal spelers](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fplayers%3Flang%3Dnl)](https://xblaauw.github.io/dutch-writing/) [![Uitslag van de test](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult%3Flang%3Dnl)](https://xblaauw.github.io/dutch-writing/)
+
 | Zo niet | Zo wel |
 |---|---|
 | Vul in wie vrijwilligers kunnen bellen als er haast bij is. Vul je niets in, dan zien ze jouw nummer. | Telefoonnummer bij spoed |
@@ -65,6 +67,8 @@ node tests/run.mjs
 ### Help mee met testen
 
 [Kies de beste tekst](https://xblaauw.github.io/dutch-writing/): je ziet twee teksten en kiest de tekst die een Nederlander zou schrijven. De ene is gemaakt met de skill, de andere met een korte prompt die om natuurlijk Nederlands vraagt. Eén keuze helpt al en er zijn er ongeveer 300. We bewaren je keuzes zonder je naam.
+
+Er zijn tien soorten teksten, van reclame en foutmeldingen tot nieuws, technische documentatie en stroef Nederlands dat herschreven moet worden. De cijfers bovenaan deze pagina komen uit deze test. De uitslag verschijnt na 100 keuzes.
 
 Claude Haiku 5.5 schreef deze teksten. In [tests/make-texts.mjs](tests/make-texts.mjs) staat hoe, en [worker/](worker) ontvangt de keuzes.
 

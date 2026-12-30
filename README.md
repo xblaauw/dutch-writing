@@ -4,6 +4,8 @@ An agent skill that makes AI write short, direct and natural Dutch. Use it to tr
 
 [Lees dit in het Nederlands](README.nl.md)
 
+[![Number of choices in the test](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fpicks)](https://xblaauw.github.io/dutch-writing/) [![Number of players](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fplayers)](https://xblaauw.github.io/dutch-writing/) [![Result of the test](https://img.shields.io/endpoint?url=https%3A%2F%2Fdutch-writing-picks.xblaauw-cloudflare.workers.dev%2Fbadge%2Fresult)](https://xblaauw.github.io/dutch-writing/)
+
 ## Why this exists
 
 AI writes Dutch that is grammatically correct and still does not sound Dutch. The sentence structure is English, there is an afterthought stuck to the end of each sentence, and the text explains what the reader can already see.
@@ -67,6 +69,8 @@ node tests/run.mjs
 ### Do you speak Dutch? Help us test
 
 [Choose the best text](https://xblaauw.github.io/dutch-writing/): you see two Dutch texts and choose the one a Dutch person would write. One is made with the skill, the other with a short prompt that asks for natural Dutch. One choice already helps, and there are about 300. The page is in Dutch, and keeps your choices without your name.
+
+The texts come in ten kinds, from advertising and error messages to news, technical documentation and stiff Dutch that needs a rewrite. The numbers at the top of this page come from this test. The result appears after 100 choices.
 
 Claude Haiku 5.5 wrote these texts. [tests/make-texts.mjs](tests/make-texts.mjs) shows how, and [worker/](worker) is what receives the choices.
 
