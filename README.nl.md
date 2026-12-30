@@ -48,19 +48,25 @@ Deze skills verbeteren vooral zinnen. dutch-writing beslist eerst wat er moet st
 
 ## Test
 
-We lieten Claude Opus 5.6 van tien Engelse teksten op drie manieren een Nederlandse versie maken, elk één keer:
+We lieten Claude Opus 5.6 van dertien Engelse teksten op drie manieren een Nederlandse versie maken, elk één keer:
 
 | | Woorden | Feiten behouden |
 |---|--:|--:|
-| "Vertaal de tekst naar het Nederlands" | 384 | 26 van 26 |
-| Een prompt die om kort, duidelijk en natuurlijk Nederlands vraagt | 332 | 26 van 26 |
-| dutch-writing | 241 | 25 van 26 |
+| "Vertaal de tekst naar het Nederlands" | 462 | 36 van 36 |
+| Een prompt die om kort, duidelijk en natuurlijk Nederlands vraagt | 411 | 36 van 36 |
+| dutch-writing | 312 | 36 van 36 |
 
-Het ontbrekende feit is dat je een collega via het e-mailadres uitnodigt. Een script telt woorden en zoekt feiten, maar weet niet welke tekst beter leest. Daarvoor is er een [blind formulier](tests/results/2026-12-29/blind.md) voor een Nederlandse lezer. Bekijk [alle teksten](tests/results/2026-12-29/results.md) of draai de test zelf met Claude Code en Node.js 18 of nieuwer:
+In de meeste eerdere runs liet dutch-writing één feit weg: dat je een collega via het e-mailadres uitnodigt. We hebben een deel van deze teksten ook gebruikt om de skill te verbeteren. Een script telt woorden en zoekt feiten, maar weet niet welke tekst beter leest. Daarvoor is er een [blind formulier](tests/results/2026-12-30/blind.md) voor een Nederlandse lezer. Bekijk [alle teksten](tests/results/2026-12-30/results.md) of draai de test zelf met Claude Code en Node.js 18 of nieuwer:
 
 ```sh
 node tests/run.mjs
 ```
+
+### Help mee met testen
+
+[Kies de beste tekst](https://xblaauw.github.io/dutch-writing/): je ziet twee teksten en kiest de tekst die een Nederlander zou schrijven. De ene is gemaakt met de skill, de andere met een korte prompt die om natuurlijk Nederlands vraagt. Eén keuze helpt al en er zijn er ongeveer 300. We bewaren je keuzes zonder je naam.
+
+Claude Haiku 5.5 schreef deze teksten. In [tests/make-texts.mjs](tests/make-texts.mjs) staat hoe, en [worker/](worker) ontvangt de keuzes.
 
 ## Wat je niet moet verwachten
 

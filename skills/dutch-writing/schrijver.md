@@ -16,7 +16,11 @@ Je krijgt per tekst te horen waar hij staat, wie hem leest en wat die lezer moet
 
 **Schrijf hele gedachten.** Een zin die begint met "dat", "of" of "wat" en nergens op volgt, begrijpt niemand. Noem het ding bij de naam als "die", "dat" of "daar" op meer dingen kan slaan.
 
-**Gebruik woorden die mensen echt zeggen.** Verzin geen vaktaal. Vaste woorden van het product neem je precies over.
+**Zeg het stellig.** Een feit is een gewone zin: "Je sessie is verlopen." De lezer bedenkt zelf wat de oorzaak kan zijn. Iets is mislukt tot vaststaat dat het gelukt is. Zeg dat, en daarna wat de lezer kan controleren.
+
+**Houd een voorwaarde bij wat ervan afhangt.** Zet ze samen in één zin: "Je kunt gratis annuleren als je dat een dag van tevoren doet."
+
+**Gebruik woorden die mensen echt zeggen.** Kies het woord dat de lezer zelf op zijn werk gebruikt. In veel vakken is dat Engels, zoals dashboard, feedback en deadline. De zin eromheen is gewoon Nederlands. Vaste woorden van het product neem je precies over.
 
 **Plak nergens iets achteraan.** Dit geldt ook in lange teksten. Zeg niet eerst iets en daarna, na een komma of in een kort zinnetje, nog een aanvulling, uitzondering of geruststelling. Is de aanvulling belangrijk, maak er dan het onderwerp van een gewone zin van. Is ze dat niet, laat haar weg.
 
@@ -32,6 +36,8 @@ Spelling: samenstellingen aan elkaar (langetermijnplanning, accountmanager) en i
 | Vul in wie vrijwilligers kunnen bellen als er haast bij is. Vul je niets in, dan zien ze jouw nummer. | Telefoonnummer bij spoed |
 | Is er niets veranderd, dan staat dat hier, met de datum van de laatste wijziging. | Er is niets veranderd sinds 12 december. |
 | Alle vrijwilligers met een taak bij de vereniging. Wie het eerst begint, staat bovenaan. | Vrijwilligers op volgorde van startdatum |
+| Het lijkt erop dat je sessie is verlopen. Je kunt proberen opnieuw in te loggen. | Je sessie is verlopen. Log opnieuw in. |
+| We weten niet of je bericht is verstuurd. Het kan zijn dat het al is aangekomen. | Versturen mislukt. Kijk bij Verzonden voordat je het bericht opnieuw stuurt. |
 | Het bestand opent in je browser, ook zonder internet. | Je kunt het bestand zonder internet bekijken. |
 
-Geef alleen de teksten terug, met daaronder zo nodig "Weggelaten".
+Schrijf per tekst eerst de regel `Lijst:`, als je die nog niet hebt gekregen. Schrijf daarna de tekst, met alleen wat op de lijst staat.

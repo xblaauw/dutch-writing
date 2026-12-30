@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wat zou een Nederlander schrijven?</title>
+<meta name="description" content="Kies steeds de tekst die een Nederlander zou schrijven en help de skill dutch-writing beter te worden.">
+<style>
+/* The same floor with tape as the dashboard of unmaze. Yellow is what is next. */
+:root { color-scheme: light dark; --ink: #17191b; --soft: #3d474b; --paper: #cdd4d5; --card: #fff; --line: #5d696e; --faint: #a4b0b3; --mark: #ffd400; --black: #17191b; }
+@media (prefers-color-scheme: dark) { :root { --ink: #f1f4f4; --soft: #b4bfc2; --paper: #23292b; --card: #30383b; --line: #94a1a5; --faint: #4d595d; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--paper); color: var(--ink); overflow-wrap: break-word; }
+header { display: flex; align-items: center; gap: 20px; padding: 14px 24px; background: var(--black); color: #fff; font-weight: 700; }
+#count { margin-left: auto; color: var(--mark); }
+main { max-width: 960px; margin: 0 auto; padding: 24px 24px 64px; }
+h1 { margin: 8px 0 12px; font-size: 34px; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+h1:focus { outline: none; }
+h2 { margin: 36px 0 12px; font-size: 23px; line-height: 1.2; }
+p { margin: 0 0 14px; max-width: 65ch; }
+.soft { color: var(--soft); }
+button, textarea, .button { font: inherit; color: inherit; }
+button, .button { display: inline-block; min-height: 46px; padding: 9px 20px; border: 1px solid var(--line); border-radius: 3px; background: var(--card); font-weight: 600; text-decoration: none; cursor: pointer; }
+a { color: inherit; }
+.main { background: var(--ink); border-color: var(--ink); color: var(--card); }
+.next .main { background: #17191b; border-color: #17191b; color: #fff; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0 16px; }
+.pair button { padding: 20px 22px; border: 2px solid var(--faint); background: var(--card); font-weight: 400; text-align: left; vertical-align: top; display: flex; align-items: flex-start; }
+.text { white-space: pre-line; }
+.pair button:hover { border-color: var(--ink); }
+.pair button[aria-pressed=true] { border-color: var(--ink); box-shadow: inset 0 8px 0 var(--mark); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.link { min-height: 46px; padding: 9px 0; border: 0; background: none; text-decoration: underline; font-weight: 400; }
+label { display: block; font-weight: 600; }
+textarea { display: block; width: 100%; min-height: 96px; margin: 6px 0 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px; background: var(--card); font-weight: 400; }
+.ask { margin: 0; font-weight: 600; }
+#after { margin-top: 20px; }
+.about { margin-top: 36px; font-size: 15px; }
+.next { margin: 22px 0; padding: 22px 24px; background: var(--mark); color: #17191b; }
+.next h2 { margin: 0 0 8px; }
+.next :focus-visible { outline-color: #17191b; }
+.next button:not(.main) { background: #fff; border-color: #17191b; }
+.next p:last-child { margin: 12px 0 0; }
+pre { margin: 0; padding: 14px 16px; background: var(--card); border: 1px solid var(--faint); border-radius: 3px; font: 14px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
+.answers { margin: 0; padding: 0; list-style: none; }
+.answers li { padding: 18px 0; border-top: 1px solid var(--faint); }
+.answers .pair { margin: 10px 0 0; }
+.answers .pair > div { padding: 14px 16px; background: var(--card); border: 2px solid transparent; font-size: 16px; }
+.answers .pair > .mine { border-color: var(--ink); }
+.answers b.who { display: block; margin-bottom: 4px; font-size: 14px; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) {
+  header { padding: 12px 16px; } main { padding: 16px 16px 48px; } h1 { font-size: 27px; }
+  .pair { grid-template-columns: 1fr; gap: 12px; } .pair button { padding: 16px; }
+}
+</style>
+</head>
+<body>
+<header><span>dutch-writing</span><span id="count" role="status"></span></header>
+<main id="app"><noscript>Zet JavaScript aan om mee te doen.</noscript></main>
+<script>
+const { test, rounds } = /*DATA*/null;
+// Where choices are sent, the address of worker/. Empty: they stay in the browser, and people can send them in an issue.
+const API = 'https://dutch-writing-picks.xblaauw-cloudflare.workers.dev';
+const REPO = 'https://github.com/xblaauw/dutch-writing';
+const $ = (s) => document.querySelector(s);
+const all = (s) => document.querySelectorAll(s);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// The texts hold a little Markdown: bold, and line ends.
+const show = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const any = (list) => list[Math.floor(Math.random() * list.length)];
+const newId = () => crypto.randomUUID?.() ?? '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16));
+
+// What this browser remembers: who played, and each text with the choice. A new test starts empty.
+const KEY = `dutch-writing-${test}`;
+let me;
+try { me = JSON.parse(localStorage.getItem(KEY)); } catch { /* not allowed here: then only as long as the page is open */ }
+me ??= { player: newId(), picks: {}, peeked: false, now: null };
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch { /* see above */ } };
+const done = () => rounds.filter((r) => me.picks[r.id]);
+
+/** Sends what has not arrived yet, also from an earlier time without internet. */
+let sending = false;
+async function send() {
+  if (!API || sending) return;
+  sending = true;
+  try {
+    for (let id; (id = Object.keys(me.picks).find((k) => !me.picks[k].sent)); ) {
+      const p = me.picks[id], { sent, ...rest } = p;
+      const r = await fetch(API, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ test, text: id, player: me.player, ...rest }) });
+      if (!r.ok) break;
+      // Changed while it was on its way? Then it goes again.
+      if (me.picks[id] === p) { p.sent = true; keep(); }
+    }
+  } catch { /* the next choice tries again */ }
+  sending = false;
+}
+
+function page(html, title) {
+  $('#app').innerHTML = html;
+  count();
+  document.title = title;
+  scrollTo(0, 0);
+}
+const count = () => { const n = done().length; $('#count').textContent = n ? `${n} gedaan` : ''; };
+
+function round(first) {
+  let r = rounds.find((x) => x.id === me.now?.id);
+  if (!r) {
+    const left = rounds.filter((x) => !me.picks[x.id]);
+    if (!left.length) return score();
+    r = any(left);
+    me.now = { id: r.id, left: any(['skill', 'careful']) };
+    keep();
+  }
+  const sides = me.now.left === 'skill' ? ['skill', 'careful'] : ['careful', 'skill'];
+  const old = me.picks[r.id];
+  page(`<p class="ask">Welke tekst zou een Nederlander schrijven?</p>
+<h1 tabindex="-1">${esc(r.waar)}</h1>
+<div class="pair">${sides.map((s) => `<button data-pick="${s}"><span class="text">${show(r[s])}</span></button>`).join('')}</div>
+<button data-pick="geen">Geen van beide</button>
+<form id="after" hidden><label id="own">Wat zou jij schrijven? Dit mag je leeg laten.<textarea maxlength="600">${esc(old?.own ?? '')}</textarea></label>
+<div class="row"><button class="main">Volgende</button><button type="button" class="link" id="stop">Stoppen en score bekijken</button></div></form>
+<p class="soft about">Beide teksten zijn door AI geschreven. Eén komt van <a href="${REPO}">dutch-writing</a>, een skill die we met jouw keuzes verbeteren.${API ? ' We bewaren je keuzes anoniem.' : ''}</p>`, 'Wat zou een Nederlander schrijven?');
+  const mark = (pick) => {
+    all('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.pick === pick));
+    $('#after').hidden = !pick; $('#own').hidden = pick !== 'geen';
+  };
+  const store = () => {
+    const pick = $('[data-pick][aria-pressed=true]').dataset.pick;
+    const own = pick === 'geen' ? $('textarea').value.trim() : '';
+    const was = me.picks[r.id];
+    if (was?.pick === pick && was.own === own) return;
+    me.picks[r.id] = { pick, own, left: me.now.left, peeked: was?.peeked ?? me.peeked };
+    keep(); count(); send();
+  };
+  mark(old?.pick);
+  all('[data-pick]').forEach((b) => b.onclick = () => { mark(b.dataset.pick); store(); (b.dataset.pick === 'geen' ? $('textarea') : $('#after .main')).focus(); });
+  $('#after').onsubmit = (e) => { e.preventDefault(); store(); me.now = null; round(); };
+  $('#stop').onclick = () => { store(); me.now = null; score(); };
+  if (!first) $('h1').focus();
+}
+
+const NAMES = { skill: 'dutch-writing', careful: 'gewone prompt', geen: 'geen van beide' };
+
+function score() {
+  // From here on they know what the skill sounds like.
+  me.peeked = true; keep();
+  const list = done(), n = (p) => list.filter((r) => me.picks[r.id].pick === p).length;
+  const more = rounds.length > list.length;
+  const body = [`Test: ${test}`, `Gekozen: ${Object.keys(NAMES).map((p) => `${NAMES[p]} ${n(p)}`).join(', ')}`, '',
+    ...list.map((r) => { const p = me.picks[r.id]; return `- ${r.id}: ${NAMES[p.pick]}${p.peeked ? ' (na de score)' : ''}${p.own ? `. Liever: ${p.own.replace(/\s+/g, ' ')}` : ''}`; })].join('\n');
+  const issue = (b) => `${REPO}/issues/new?title=${encodeURIComponent(`Antwoorden test ${test}`)}${b ? `&body=${encodeURIComponent(b)}` : ''}`;
+  // GitHub refuses very long addresses. Then the answers have to be pasted.
+  const fits = issue(body).length < 7000;
+  page(`<h1 tabindex="-1">Je koos ${n('skill')} van de ${list.length} keer de tekst van dutch-writing</h1>
+<p>${n('careful')} keer koos je de tekst van een gewone prompt en ${n('geen')} keer geen van beide.</p>
+${more ? '<p><button class="main" id="more">Verder spelen</button></p>' : `<p>Je hebt alle ${rounds.length} teksten gehad. Bedankt!</p>`}
+${API ? '' : `<div class="next"><h2>Stuur je antwoorden op</h2>
+<p>${fits ? 'Je antwoorden staan al in het issue. Klik op GitHub alleen nog op de groene knop.' : 'Kopieer je antwoorden en plak ze in het issue.'}</p>
+<div class="row"><a class="button main" id="issue" target="_blank" rel="noopener" href="${esc(issue(fits ? body : ''))}">Issue openen op GitHub</a><button id="copy">Antwoorden kopiëren</button><span id="says" role="status"></span></div>
+<p>Je hebt een GitHub-account nodig. Iedereen kan je issue lezen.</p></div>
+<pre id="body">${esc(body)}</pre>`}
+<h2>Welke tekst was van wie?</h2>
+<ul class="answers">${list.map((r) => `<li><b>${esc(r.waar)}</b><div class="pair">${['skill', 'careful'].map((s) => { const mine = me.picks[r.id].pick === s; return `<div class="${mine ? 'mine' : ''}"><b class="who">${s === 'skill' ? 'dutch-writing' : 'Gewone prompt'}${mine ? ', jouw keuze' : ''}</b><span class="text">${show(r[s])}</span></div>`; }).join('')}</div></li>`).join('')}</ul>`, 'Je score');
+  $('h1').focus();
+  if (more) $('#more').onclick = () => round();
+  if (!API) $('#copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(body); $('#says').textContent = 'Gekopieerd'; }
+    catch { getSelection().selectAllChildren($('#body')); $('#says').textContent = 'Kopieer de geselecteerde tekst.'; }
+  };
+}
+send();
+round(true);
+</script>
+</body>
+</html>

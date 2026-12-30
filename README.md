@@ -50,19 +50,25 @@ These skills mainly improve sentences. dutch-writing first decides what needs to
 
 ## Test
 
-We made Dutch versions of ten English texts in three ways, once each, with Claude Opus 5.6:
+We made Dutch versions of thirteen English texts in three ways, once each, with Claude Opus 5.6:
 
 | | Words | Facts kept |
 |---|--:|--:|
-| "Translate the text into Dutch" | 384 | 26 of 26 |
-| A prompt that asks for short, clear and natural Dutch | 332 | 26 of 26 |
-| dutch-writing | 241 | 25 of 26 |
+| "Translate the text into Dutch" | 462 | 36 of 36 |
+| A prompt that asks for short, clear and natural Dutch | 411 | 36 of 36 |
+| dutch-writing | 312 | 36 of 36 |
 
-The missing fact is that you invite a colleague by email address. A script counts words and looks for facts. It cannot tell which text reads better, so there is also a [blind form](tests/results/2026-12-29/blind.md) for a Dutch reader. See [all texts](tests/results/2026-12-29/results.md), or run it yourself with Claude Code and Node.js 18 or later:
+In most earlier runs, dutch-writing left out one fact: that you invite a colleague by email address. We also used some of these texts to improve the skill. A script counts words and looks for facts. It cannot tell which text reads better, so there is also a [blind form](tests/results/2026-12-30/blind.md) for a Dutch reader. See [all texts](tests/results/2026-12-30/results.md), or run it yourself with Claude Code and Node.js 18 or later:
 
 ```sh
 node tests/run.mjs
 ```
+
+### Do you speak Dutch? Help us test
+
+[Choose the best text](https://xblaauw.github.io/dutch-writing/): you see two Dutch texts and choose the one a Dutch person would write. One is made with the skill, the other with a short prompt that asks for natural Dutch. One choice already helps, and there are about 300. The page is in Dutch, and keeps your choices without your name.
+
+Claude Haiku 5.5 wrote these texts. [tests/make-texts.mjs](tests/make-texts.mjs) shows how, and [worker/](worker) is what receives the choices.
 
 ## What not to expect
 

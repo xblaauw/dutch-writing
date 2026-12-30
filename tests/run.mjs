@@ -30,7 +30,7 @@ const jobs = texts.flatMap((t) => Object.keys(systems).map((how) => ({ t, how })
 const rows = [];
 async function worker() {
   for (let j; (j = jobs.shift()); ) {
-    const prompt = `Make a Dutch version of this text. Address the reader as "je".\nWhere it goes: ${j.t.where}\n\n${j.t.en}\n\nPut only the Dutch text itself between <nl> and </nl>.`;
+    const prompt = `Make a Dutch version of this text. Address the reader as "je".\nWhere it goes: ${j.t.where}\n\n${j.t.en}\n\nWork in the way you were told. You can write down whatever you need for that. Put the final Dutch text between <nl> and </nl>.`;
     const raw = await ask(systems[j.how], prompt);
     const m = raw.match(/<nl>([\s\S]*?)<\/nl>/);
     if (!m) throw new Error(`${j.t.id}/${j.how}: no <nl> in the answer`);
